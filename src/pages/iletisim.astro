@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const channels = [
+  { icon: 'pin', label: 'Adres', value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${site.mapsQuery}` },
+  { icon: 'phone', label: 'Telefon', value: site.phone, href: `tel:${site.phoneHref}` },
+  { icon: 'whatsapp', label: 'WhatsApp', value: site.whatsapp, href: `https://wa.me/${site.whatsappHref}` },
+  { icon: 'mail', label: 'E-posta', value: site.email, href: `mailto:${site.email}` },
+];
+---
+
+<BaseLayout
+  title="İletişim"
+  description="Maison Kahve & Pastane’ye ulaşın — adres, telefon, WhatsApp, çalışma saatleri ve mesaj formu."
+>
+  <PageHero
+    crumb="İletişim"
+    eyebrow="İletişim"
+    title="Bir kahve <span class='text-caramel-300'>ısmarlamak</span> ister misiniz?"
+    text="Sorularınız, rezervasyonlarınız ve iş birlikleri için bize ulaşın."
+    image="/gallery/atmosfer-2.svg"
+  />
+
+  <!-- İletişim kanalları -->
+  <section class="bg-cream-50 py-20">
+    <div class="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+      {
+        channels.map((c) => (
+          <a
+            href={c.href}
+            target={c.href.startsWith('http') ? '_blank' : undefined}
+            rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            data-reveal-item
+            class="group flex flex-col rounded-2xl border border-cream-200 bg-white p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-card"
+          >
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-caramel-50 text-caramel-600 transition-colors group-hover:bg-caramel-400 group-hover:text-coffee-950">
+              <Icon name={c.icon} class="h-6 w-6" />
+            </span>
+            <span class="mt-5 text-xs uppercase tracking-wider text-caramel-600">{c.label}</span>
+            <span class="mt-1 font-medium text-coffee-900">{c.value}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Form + saatler/harita -->
+  <section class="bg-cream-100 py-20 paper-grain">
+    <div class="container-x grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading eyebrow="Mesaj Gönderin" title="Bize yazın" />
+        <form id="contact-form" novalidate class="mt-8 grid gap-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+              <label for="c-name">Ad Soyad <span aria-hidden="true">*</span></label>
+              <input id="c-name" name="name" type="text" required placeholder="Adınız Soyadınız" />
+              <p class="error" data-error-for="c-name"></p>
+            </div>
+            <div class="field">
+              <label for="c-email">E-posta <span aria-hidden="true">*</span></label>
+              <input id="c-email" name="email" type="email" required placeholder="ornek@eposta.com" />
+              <p class="error" data-error-for="c-email"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-subject">Konu</label>
+            <input id="c-subject" name="subject" type="text" placeholder="Rezervasyon, iş birliği, geri bildirim…" />
+          </div>
+          <div class="field">
+            <label for="c-message">Mesajınız <span aria-hidden="true">*</span></label>
+            <textarea id="c-message" name="message" rows="5" required placeholder="Bize iletmek istedikleriniz…"></textarea>
+            <p class="error" data-error-for="c-message"></p>
+          </div>
+          <div class="hidden" aria-hidden="true">
+            <label for="c-company">Şirket</label>
+            <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p id="contact-status" class="text-sm" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-caramel">
+              Gönder <Icon name="arrow" class="h-4 w-4" />
+            </button>
+          </div>
+          <div
+            id="contact-success"
+            hidden
+            class="flex items-start gap-4 rounded-2xl border border-sage-400/40 bg-sage-400/10 p-6"
+          >
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sage-400 text-white">
+              <Icon name="check" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="font-display text-lg font-medium text-coffee-900">Mesajınız iletildi!</p>
+              <p class="mt-1 text-sm text-coffee-600">
+                En kısa sürede size dönüş yapacağız. (Bu bir demodur; gerçek bir gönderim yapılmaz.)
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <div class="img-reveal overflow-hidden rounded-3xl shadow-card min-h-[260px] flex-1">
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${site.mapsQuery}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group relative block h-full min-h-[260px]"
+          >
+            <img src="/img/interior.svg" alt="Maison konumu" class="h-full w-full" />
+            <span class="absolute inset-0 grid place-items-center">
+              <span class="flex items-center gap-2 rounded-full bg-cream-50/95 px-5 py-3 text-sm font-medium text-coffee-900 shadow-card transition-transform duration-300 group-hover:scale-105">
+                <Icon name="pin" class="h-4 w-4 text-caramel-500" /> Haritada Aç
+              </span>
+            </span>
+          </a>
+        </div>
+        <div class="rounded-3xl border border-cream-200 bg-white p-8 shadow-soft">
+          <h3 class="flex items-center gap-2 font-display text-xl font-medium text-coffee-900">
+            <Icon name="clock" class="h-5 w-5 text-caramel-500" /> Çalışma Saatleri
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm">
+            {
+              site.hoursDetail.map((h) => (
+                <li class="flex items-center justify-between border-b border-cream-100 pb-3 last:border-0">
+                  <span class="text-coffee-600">{h.day}</span>
+                  <span class="font-medium text-coffee-900">{h.time}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field label { font-size: 0.8rem; font-weight: 500; color: var(--color-coffee-700); }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-cream-300);
+    background-color: var(--color-cream-50);
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-coffee-900);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--color-coffee-400); }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--color-caramel-400);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.12);
+  }
+  .field.has-error input, .field.has-error textarea {
+    border-color: #c0492f;
+    box-shadow: 0 0 0 4px rgba(192, 73, 47, 0.1);
+  }
+  .error { min-height: 0; font-size: 0.74rem; color: #c0492f; }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const success = document.getElementById('contact-success') as HTMLElement;
+    const status = document.getElementById('contact-status') as HTMLElement;
+    const setError = (id: string, msg: string) => {
+      const field = document.getElementById(id)?.closest('.field');
+      const slot = form.querySelector(`[data-error-for="${id}"]`);
+      if (field) field.classList.toggle('has-error', Boolean(msg));
+      if (slot) slot.textContent = msg;
+    };
+    const validators: Record<string, (v: string) => string> = {
+      'c-name': (v) => (v.trim().length < 2 ? 'Lütfen adınızı girin.' : ''),
+      'c-email': (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Geçerli bir e-posta girin.'),
+      'c-message': (v) => (v.trim().length < 10 ? 'Lütfen birkaç kelime yazın.' : ''),
+    };
+    Object.keys(validators).forEach((id) => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      el?.addEventListener('blur', () => setError(id, validators[id](el.value)));
+      el?.addEventListener('input', () => {
+        if (el.closest('.field')?.classList.contains('has-error')) setError(id, validators[id](el.value));
+      });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const company = (document.getElementById('c-company') as HTMLInputElement)?.value;
+      if (company) return;
+      let ok = true;
+      let firstBad: HTMLElement | null = null;
+      Object.keys(validators).forEach((id) => {
+        const el = document.getElementById(id) as HTMLInputElement;
+        const msg = validators[id](el.value);
+        setError(id, msg);
+        if (msg) { ok = false; if (!firstBad) firstBad = el; }
+      });
+      if (!ok) {
+        status.textContent = 'Lütfen işaretli alanları düzeltin.';
+        status.style.color = '#c0492f';
+        firstBad?.focus();
+        return;
+      }
+      status.textContent = '';
+      form.querySelectorAll('input, textarea, button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+</script>

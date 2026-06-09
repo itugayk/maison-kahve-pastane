@@ -1,0 +1,167 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-40" data-header>
+  <div class="header-bar transition-all duration-500">
+    <div class="container-x">
+      <div class="flex items-center justify-between gap-4 py-5">
+        <!-- Logo -->
+        <a href="/" class="group flex items-center gap-3" aria-label={site.name}>
+          <span class="logo-mark grid h-11 w-11 place-items-center rounded-full border">
+            <Icon name="coffee" class="h-5 w-5" />
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-2xl font-medium tracking-tight logo-text">
+              Maison
+            </span>
+            <span class="block text-[0.58rem] font-medium uppercase tracking-[0.3em] logo-sub">
+              Kahve & Pastane
+            </span>
+          </span>
+        </a>
+
+        <!-- Masaüstü menü -->
+        <nav class="hidden items-center gap-1 xl:flex" aria-label="Ana menü">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'nav-link rounded-full px-4 py-2 text-[0.82rem] font-medium tracking-wide transition-colors',
+                  isActive(item.href) && 'is-active',
+                ]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="/etkinlikler#rezervasyon"
+            class="btn btn-caramel hidden text-xs lg:inline-flex"
+          >
+            Rezervasyon
+          </a>
+          <!-- Mobil menü tetikleyici -->
+          <button
+            id="menu-toggle"
+            class="menu-btn grid h-11 w-11 place-items-center rounded-full border xl:hidden"
+            aria-label="Menüyü aç"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <Icon name="menu" class="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil menü -->
+  <div
+    id="mobile-menu"
+    class="container-x grid grid-rows-[0fr] overflow-hidden transition-all duration-500 xl:hidden"
+  >
+    <div class="min-h-0">
+      <nav
+        class="mt-2 flex flex-col gap-1 rounded-2xl border border-cream-200 bg-white p-3 shadow-card"
+        aria-label="Mobil menü"
+      >
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-xl px-4 py-3 text-sm font-medium tracking-wide transition-colors',
+                isActive(item.href)
+                  ? 'bg-caramel-50 text-caramel-700'
+                  : 'text-coffee-700 hover:bg-cream-100',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a href="/etkinlikler#rezervasyon" class="btn btn-caramel mt-2 w-full">
+          Rezervasyon Yap
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  let open = false;
+  toggle?.addEventListener('click', () => {
+    open = !open;
+    menu?.classList.toggle('grid-rows-[1fr]', open);
+    menu?.classList.toggle('grid-rows-[0fr]', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => {
+    if (window.scrollY > 24) header?.classList.add('is-scrolled');
+    else header?.classList.remove('is-scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  /* Üstte: şeffaf, açık metin (koyu hero üzerinde) */
+  .header-bar {
+    background: transparent;
+  }
+  .logo-text,
+  .logo-sub,
+  .nav-link {
+    color: var(--color-cream-50);
+  }
+  .logo-sub { color: var(--color-caramel-300); }
+  .logo-mark {
+    border-color: rgba(250, 246, 240, 0.4);
+    color: var(--color-caramel-300);
+  }
+  .menu-btn {
+    border-color: rgba(250, 246, 240, 0.4);
+    color: var(--color-cream-50);
+  }
+  .nav-link:hover { color: var(--color-caramel-300); }
+  .nav-link.is-active { color: var(--color-caramel-300); }
+
+  /* Kaydırınca: krem bar, koyu metin */
+  #site-header.is-scrolled .header-bar {
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 40px -24px rgba(42, 28, 18, 0.4);
+    border-bottom: 1px solid var(--color-cream-200);
+  }
+  #site-header.is-scrolled .logo-text { color: var(--color-coffee-900); }
+  #site-header.is-scrolled .logo-sub { color: var(--color-caramel-600); }
+  #site-header.is-scrolled .logo-mark {
+    border-color: var(--color-caramel-200);
+    color: var(--color-caramel-600);
+  }
+  #site-header.is-scrolled .menu-btn {
+    border-color: rgba(111, 78, 55, 0.25);
+    color: var(--color-coffee-900);
+  }
+  #site-header.is-scrolled .nav-link { color: var(--color-coffee-600); }
+  #site-header.is-scrolled .nav-link:hover { color: var(--color-caramel-700); }
+  #site-header.is-scrolled .nav-link.is-active { color: var(--color-caramel-700); }
+</style>

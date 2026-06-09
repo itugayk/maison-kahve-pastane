@@ -1,0 +1,58 @@
+---
+import { instagramFeed } from '../data/gallery';
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="bg-cream-100 py-24 paper-grain">
+  <div class="container-x">
+    <div class="flex flex-col items-center text-center">
+      <p class="eyebrow is-centered reveal">@maison.kahve</p>
+      <h2 class="reveal mt-5 font-display text-4xl font-medium text-coffee-900 sm:text-5xl">
+        Instagram'da biz
+      </h2>
+      <p class="reveal mt-4 max-w-xl text-coffee-600">
+        Günün kahvesi, fırından yeni çıkanlar ve kulis kareleri — her gün bizi takip edin.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-reveal-group>
+      {
+        instagramFeed.map((post) => (
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal-item
+            class="group relative aspect-square overflow-hidden rounded-xl"
+            aria-label={post.caption}
+          >
+            <img
+              src={post.src}
+              alt={post.caption}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-coffee-950/0 opacity-0 transition-all duration-300 group-hover:bg-coffee-950/55 group-hover:opacity-100">
+              <Icon name="instagram" class="h-6 w-6 text-cream-50" />
+              <span class="flex items-center gap-1 text-sm font-medium text-cream-50">
+                <Icon name="heart" class="h-4 w-4" /> {post.likes}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href={site.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+      >
+        <Icon name="instagram" class="h-4 w-4" /> Bizi Takip Et
+      </a>
+    </div>
+  </div>
+</section>

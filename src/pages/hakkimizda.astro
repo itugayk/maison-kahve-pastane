@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+
+const timeline = [
+  { year: '2012', title: 'İlk fincan', text: 'Moda’da küçük bir köşe dükkânda, tek bir espresso makinesiyle yola çıktık.' },
+  { year: '2015', title: 'Kendi kavurmamız', text: 'Tek menşeli çekirdekleri kendi atölyemizde kavurmaya başladık.' },
+  { year: '2018', title: 'Pastane açıldı', text: 'Pastry şefimiz ekibe katıldı; her şey artık yerinde, el yapımı.' },
+  { year: '2024', title: 'Bir buluşma noktası', text: 'Atölyeler, akustik akşamlar ve kitap kulübüyle mahallenin salonu olduk.' },
+];
+
+const values = [
+  { icon: 'coffee', t: 'Dürüst kahve', d: 'Çiftçiden fincana şeffaf tedarik, küçük parti kavurma, taze öğütme.' },
+  { icon: 'cake', t: 'El emeği lezzet', d: 'Hazır karışım yok; her tarif mutfağımızda sıfırdan, günlük hazırlanır.' },
+  { icon: 'leaf', t: 'Bilinçli seçim', d: 'Mevsim ürünleri, vegan & glutensiz alternatifler, az israf.' },
+  { icon: 'heart', t: 'Topluluk', d: 'Komşuyu tanıyan, herkesin kendini evinde hissettiği sıcak bir alan.' },
+];
+
+const team = [
+  { name: 'Deniz Aral', role: 'Kurucu & Baş Barista', icon: 'coffee' },
+  { name: 'Elif Soydan', role: 'Pastry Şefi', icon: 'cake' },
+  { name: 'Kerem Yıldız', role: 'Kavurma Ustası', icon: 'flame' },
+];
+---
+
+<BaseLayout
+  title="Hakkımızda"
+  description="Maison Kahve & Pastane’nin hikâyesi — üçüncü nesil kahve ailesinin Moda’daki butik kafesi, değerleri ve ekibi."
+>
+  <PageHero
+    crumb="Hakkımızda"
+    eyebrow="Hikâyemiz"
+    title="Üç nesildir <span class='text-caramel-300'>kahveyle</span> büyüyen bir aile"
+    text="Maison, bir kahve sevdasının mahalle köşesinde aldığı somut bir hâlidir."
+    image="/img/story-1.svg"
+  />
+
+  <!-- Split + parallax -->
+  <section class="bg-cream-50 py-24">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="relative">
+        <div class="img-reveal overflow-hidden rounded-3xl shadow-card">
+          <img src="/img/story-2.svg" alt="Maison vitrini" class="aspect-[4/5] w-full" />
+        </div>
+        <div
+          class="absolute -right-4 -top-8 hidden rounded-2xl border border-cream-200 bg-white px-6 py-5 shadow-card sm:block"
+          data-parallax="40"
+        >
+          <p class="flex items-center gap-2 font-display text-2xl text-coffee-900">
+            <Icon name="award" class="h-6 w-6 text-caramel-500" /> El yapımı
+          </p>
+          <p class="mt-1 text-sm text-coffee-600">Her sabah, sıfırdan</p>
+        </div>
+      </div>
+      <div>
+        <SectionHeading
+          eyebrow="Felsefemiz"
+          title="Acelesiz, <span class='text-caramel-500'>özenli</span> ve samimi"
+          text="Bir fincan kahvenin sadece bir içecek değil, bir buluşma, bir mola, bir sohbet olduğuna inanıyoruz. Çekirdeği seçerken de, hamuru yoğururken de aynı özeni gösteriyoruz."
+        />
+        <p class="mt-6 leading-relaxed text-coffee-600">
+          Dükkânımızda her şey yavaş ve dikkatli ilerler: kahve elde demlenir, krema taze çırpılır,
+          ekmek her gün fırından sıcak çıkar. Misafirlerimizi bir komşu gibi karşılar, adını
+          bildiğimiz fincanlarla uğurlarız.
+        </p>
+        <div class="mt-8 grid grid-cols-3 gap-6">
+          <div>
+            <p class="font-display text-3xl font-medium text-caramel-500">12+</p>
+            <p class="text-xs uppercase tracking-wider text-coffee-500">Yıl</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-medium text-caramel-500">100%</p>
+            <p class="text-xs uppercase tracking-wider text-coffee-500">Ev yapımı</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-medium text-caramel-500">4.9</p>
+            <p class="text-xs uppercase tracking-wider text-coffee-500">Puan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Değerler -->
+  <section class="bg-cream-100 py-24 paper-grain">
+    <div class="container-x">
+      <SectionHeading eyebrow="Değerlerimiz" title="Bizi biz yapan dört şey" align="center" />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {
+          values.map((v) => (
+            <div data-reveal-item class="card flex flex-col items-start p-8">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-caramel-50 text-caramel-600">
+                <Icon name={v.icon} class="h-6 w-6" />
+              </span>
+              <h3 class="mt-5 font-display text-xl font-medium text-coffee-900">{v.t}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-coffee-600">{v.d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Zaman çizelgesi -->
+  <section class="surface-coffee py-24">
+    <div class="container-x">
+      <SectionHeading eyebrow="Yolculuğumuz" title="Köşe dükkândan mahalle salonuna" align="center" light />
+      <div class="mt-14 grid gap-8 md:grid-cols-4" data-reveal-group>
+        {
+          timeline.map((t) => (
+            <div data-reveal-item class="relative">
+              <p class="font-display text-4xl font-medium text-caramel-300">{t.year}</p>
+              <div class="my-4 h-px w-full bg-white/15"></div>
+              <h3 class="font-display text-lg font-medium text-cream-50">{t.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-cream-200/70">{t.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ekip -->
+  <section class="bg-cream-50 py-24">
+    <div class="container-x">
+      <SectionHeading eyebrow="Ekibimiz" title="Tezgâhın arkasındaki yüzler" align="center" />
+      <div class="mt-12 grid gap-6 sm:grid-cols-3" data-reveal-group>
+        {
+          team.map((m) => (
+            <div data-reveal-item class="card flex flex-col items-center p-10 text-center">
+              <span class="grid h-20 w-20 place-items-center rounded-full bg-coffee-800 text-caramel-300">
+                <Icon name={m.icon} class="h-9 w-9" />
+              </span>
+              <h3 class="mt-5 font-display text-xl font-medium text-coffee-900">{m.name}</h3>
+              <p class="mt-1 text-sm uppercase tracking-wider text-caramel-600">{m.role}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

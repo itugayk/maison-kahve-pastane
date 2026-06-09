@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { menu } from '../data/menu';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Mevcut sayfa yolu — aktif menü vurgusu için */
+  path?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  path = Astro.url.pathname,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} · ${site.name}`
+  : `${site.name} · ${site.tagline}`;
+const canonical = new URL(path, site.url).href;
+
+// JSON-LD: CafeOrCoffeeShop + Menu
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CafeOrCoffeeShop',
+      '@id': `${site.url}#cafe`,
+      name: site.name,
+      description: site.description,
+      url: site.url,
+      telephone: site.phone,
+      email: site.email,
+      priceRange: '₺₺',
+      servesCuisine: ['Kahve', 'Pastane', 'Brunch', 'Tatlı'],
+      image: `${site.url}/og.svg`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address,
+        addressLocality: 'Kadıköy',
+        addressRegion: 'İstanbul',
+        addressCountry: 'TR',
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '08:00',
+          closes: '23:00',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Saturday', 'Sunday'],
+          opens: '09:00',
+          closes: '24:00',
+        },
+      ],
+      hasMenu: { '@id': `${site.url}#menu` },
+      sameAs: [site.social.instagram, site.social.facebook, site.social.pinterest],
+    },
+    {
+      '@type': 'Menu',
+      '@id': `${site.url}#menu`,
+      name: `${site.name} Menüsü`,
+      url: `${site.url}/menu`,
+      hasMenuSection: menu.map((c) => ({
+        '@type': 'MenuSection',
+        name: c.title,
+        description: c.tagline,
+        hasMenuItem: c.items.map((i) => ({
+          '@type': 'MenuItem',
+          name: i.name,
+          description: i.desc,
+          offers: {
+            '@type': 'Offer',
+            price: i.price.replace(/[^\d]/g, ''),
+            priceCurrency: 'TRY',
+          },
+          ...(i.diet?.includes('vegan') ? { suitableForDiet: 'https://schema.org/VeganDiet' } : {}),
+        })),
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.svg`} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#3a2819" />
+
+    <!-- Google Fonts: Fraunces (display serif) · Inter (gövde) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:btn focus:btn-caramel"
+      >İçeriğe geç</a
+    >
+    <Header path={path} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initAnimations } from '../scripts/animations';
+      initAnimations();
+    </script>
+  </body>
+</html>

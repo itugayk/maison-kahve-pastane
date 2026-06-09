@@ -1,0 +1,209 @@
+---
+import { reservationTypes } from '../data/events';
+import Icon from './Icon.astro';
+---
+
+<form id="reservation-form" novalidate class="grid gap-5" aria-describedby="form-status">
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="field">
+      <label for="r-name">Ad Soyad <span aria-hidden="true">*</span></label>
+      <input id="r-name" name="name" type="text" autocomplete="name" required placeholder="Adınız Soyadınız" />
+      <p class="error" data-error-for="r-name"></p>
+    </div>
+    <div class="field">
+      <label for="r-phone">Telefon <span aria-hidden="true">*</span></label>
+      <input id="r-phone" name="phone" type="tel" autocomplete="tel" required placeholder="05XX XXX XX XX" />
+      <p class="error" data-error-for="r-phone"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="r-email">E-posta <span aria-hidden="true">*</span></label>
+    <input id="r-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com" />
+    <p class="error" data-error-for="r-email"></p>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-3">
+    <div class="field">
+      <label for="r-date">Tarih <span aria-hidden="true">*</span></label>
+      <input id="r-date" name="date" type="date" required />
+      <p class="error" data-error-for="r-date"></p>
+    </div>
+    <div class="field">
+      <label for="r-time">Saat <span aria-hidden="true">*</span></label>
+      <input id="r-time" name="time" type="time" required />
+      <p class="error" data-error-for="r-time"></p>
+    </div>
+    <div class="field">
+      <label for="r-guests">Kişi Sayısı <span aria-hidden="true">*</span></label>
+      <input id="r-guests" name="guests" type="number" min="1" max="40" required placeholder="2" />
+      <p class="error" data-error-for="r-guests"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="r-type">Rezervasyon Türü <span aria-hidden="true">*</span></label>
+    <select id="r-type" name="type" required>
+      <option value="">Seçiniz…</option>
+      {reservationTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+    </select>
+    <p class="error" data-error-for="r-type"></p>
+  </div>
+
+  <div class="field">
+    <label for="r-notes">Notunuz <span class="text-coffee-400">(opsiyonel)</span></label>
+    <textarea id="r-notes" name="notes" rows="3" placeholder="Özel istek, alerji veya kutlama notu…"></textarea>
+  </div>
+
+  <!-- Bal küpü (spam tuzağı) -->
+  <div class="hidden" aria-hidden="true">
+    <label for="r-company">Şirket</label>
+    <input id="r-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p id="form-status" class="text-sm" role="status" aria-live="polite"></p>
+    <button type="submit" class="btn btn-caramel">
+      Rezervasyon Talebi Gönder <Icon name="arrow" class="h-4 w-4" />
+    </button>
+  </div>
+
+  <!-- Başarı durumu -->
+  <div
+    id="form-success"
+    hidden
+    class="flex items-start gap-4 rounded-2xl border border-sage-400/40 bg-sage-400/10 p-6"
+  >
+    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sage-400 text-white">
+      <Icon name="check" class="h-5 w-5" />
+    </span>
+    <div>
+      <p class="font-display text-lg font-medium text-coffee-900">Talebiniz alındı, teşekkürler!</p>
+      <p class="mt-1 text-sm text-coffee-600">
+        Ekibimiz en kısa sürede sizi arayarak rezervasyonunuzu onaylayacak. (Bu bir demodur; gerçek
+        bir kayıt oluşturulmaz.)
+      </p>
+    </div>
+  </div>
+</form>
+
+<style>
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-coffee-700);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-cream-300);
+    background-color: var(--color-cream-50);
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-coffee-900);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--color-coffee-400); }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-caramel-400);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.12);
+  }
+  .field.has-error input,
+  .field.has-error select,
+  .field.has-error textarea {
+    border-color: #c0492f;
+    box-shadow: 0 0 0 4px rgba(192, 73, 47, 0.1);
+  }
+  .error {
+    min-height: 0;
+    font-size: 0.74rem;
+    color: #c0492f;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('reservation-form') as HTMLFormElement | null;
+  if (form) {
+    const success = document.getElementById('form-success') as HTMLElement;
+    const status = document.getElementById('form-status') as HTMLElement;
+
+    const setError = (id: string, msg: string) => {
+      const field = document.getElementById(id)?.closest('.field');
+      const slot = form.querySelector(`[data-error-for="${id}"]`);
+      if (field) field.classList.toggle('has-error', Boolean(msg));
+      if (slot) slot.textContent = msg;
+    };
+
+    const validators: Record<string, (v: string) => string> = {
+      'r-name': (v) => (v.trim().length < 2 ? 'Lütfen adınızı girin.' : ''),
+      'r-phone': (v) =>
+        /^[0-9+()\s-]{7,}$/.test(v.trim()) ? '' : 'Geçerli bir telefon numarası girin.',
+      'r-email': (v) =>
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Geçerli bir e-posta girin.',
+      'r-date': (v) => (v ? '' : 'Bir tarih seçin.'),
+      'r-time': (v) => (v ? '' : 'Bir saat seçin.'),
+      'r-guests': (v) => {
+        const n = Number(v);
+        return n >= 1 && n <= 40 ? '' : '1 ile 40 arası kişi sayısı girin.';
+      },
+      'r-type': (v) => (v ? '' : 'Rezervasyon türü seçin.'),
+    };
+
+    // Tarih alanına bugünden eski tarih seçilmesini engelle
+    const dateInput = document.getElementById('r-date') as HTMLInputElement;
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+
+    // Anlık doğrulama
+    Object.keys(validators).forEach((id) => {
+      const el = document.getElementById(id) as HTMLInputElement;
+      el?.addEventListener('blur', () => setError(id, validators[id](el.value)));
+      el?.addEventListener('input', () => {
+        if (el.closest('.field')?.classList.contains('has-error'))
+          setError(id, validators[id](el.value));
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Bal küpü doldurulduysa sessizce yoksay
+      const company = (document.getElementById('r-company') as HTMLInputElement)?.value;
+      if (company) return;
+
+      let ok = true;
+      let firstBad: HTMLElement | null = null;
+      Object.keys(validators).forEach((id) => {
+        const el = document.getElementById(id) as HTMLInputElement;
+        const msg = validators[id](el.value);
+        setError(id, msg);
+        if (msg) {
+          ok = false;
+          if (!firstBad) firstBad = el;
+        }
+      });
+
+      if (!ok) {
+        status.textContent = 'Lütfen işaretli alanları düzeltin.';
+        status.style.color = '#c0492f';
+        firstBad?.focus();
+        return;
+      }
+
+      status.textContent = '';
+      form
+        .querySelectorAll('input, select, textarea, button')
+        .forEach((el) => ((el as HTMLInputElement).disabled = true));
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+</script>

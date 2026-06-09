@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+  
+  <defs>
+    <linearGradient id="bg-hk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ece2"/>
+      <stop offset="1" stop-color="#ebe0d0"/>
+    </linearGradient>
+    <radialGradient id="glow-hk" cx="0.5" cy="0.42" r="0.65">
+      <stop offset="0" stop-color="#efd28a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#efd28a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg-hk)"/>
+  <rect width="100%" height="100%" fill="url(#glow-hk)"/>
+  <ellipse cx="400" cy="500" rx="250" ry="34" fill="#2a1c12" opacity="0.12"/>
+  
+  <g transform="translate(400 300)">
+    <path d="M0 -120 L150 60 L-150 60 Z" fill="#c8843e"/>
+    <path d="M0 -120 L40 -72 L-40 -72 Z" fill="#b9742f"/>
+    <path d="M-110 8 L110 8 L96 30 L-96 30 Z" fill="#faf6f0"/>
+    <path d="M-72 -50 L72 -50 L58 -28 L-58 -28 Z" fill="#faf6f0"/>
+    <ellipse cx="0" cy="-118" rx="10" ry="10" fill="#b03a5b"/>
+    <path d="M-150 60 L150 60 L150 92 L-150 92 Z" fill="#faf6f0"/>
+  </g>
+</svg>

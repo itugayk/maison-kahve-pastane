@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import Icon from '../components/Icon.astro';
+import { gallery } from '../data/gallery';
+---
+
+<BaseLayout
+  title="Galeri"
+  description="Maison Kahve & Pastane’den kareler — ahşap dokulu mekânımız, süt sanatı, taze fırın vitrini ve hafta sonu brunch sofraları."
+>
+  <PageHero
+    crumb="Galeri"
+    eyebrow="Galeri"
+    title="Bir <span class='text-caramel-300'>fincanlık</span> atmosfer"
+    text="Mekânımızdan, tezgâhımızdan ve sofralarımızdan kareler."
+    image="/gallery/atmosfer-1.svg"
+  />
+
+  <!-- Yatay kaydırmalı şerit -->
+  <section class="bg-cream-50 py-20">
+    <div class="container-x">
+      <div class="flex items-end justify-between gap-6">
+        <SectionHeading eyebrow="Kaydırarak gezin" title="An be an Maison" />
+        <div class="hidden gap-2 sm:flex">
+          <button data-hscroll-btn="prev" class="hscroll-btn" aria-label="Geri">
+            <Icon name="chevron-left" class="h-5 w-5" />
+          </button>
+          <button data-hscroll-btn="next" class="hscroll-btn" aria-label="İleri">
+            <Icon name="chevron-right" class="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      data-hscroll
+      class="hscroll mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:px-10"
+    >
+      {
+        gallery.map((shot) => (
+          <figure
+            class:list={[
+              'relative shrink-0 snap-start overflow-hidden rounded-2xl shadow-soft',
+              shot.wide ? 'w-[460px] aspect-[16/10]' : 'w-[320px] aspect-square',
+            ]}
+          >
+            <img src={shot.src} alt={shot.caption} loading="lazy" class="h-full w-full object-cover" />
+            <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-coffee-950/75 to-transparent p-5 text-sm font-medium text-cream-50">
+              {shot.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Mozaik ızgara -->
+  <section class="bg-cream-100 py-20 paper-grain">
+    <div class="container-x">
+      <SectionHeading eyebrow="Albüm" title="Tüm kareler" align="center" />
+      <div class="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-4" data-reveal-group>
+        {
+          gallery.map((shot, i) => (
+            <figure
+              data-reveal-item
+              class:list={[
+                'group relative overflow-hidden rounded-2xl',
+                i % 5 === 0 && 'row-span-2',
+                i % 7 === 3 && 'col-span-2',
+              ]}
+            >
+              <img
+                src={shot.src}
+                alt={shot.caption}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <figcaption class="absolute inset-0 flex items-end bg-gradient-to-t from-coffee-950/70 to-transparent p-4 text-sm font-medium text-cream-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {shot.caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <InstagramFeed />
+</BaseLayout>
+
+<style>
+  .hscroll { scrollbar-width: none; cursor: grab; }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll.is-grabbing { cursor: grabbing; }
+  .hscroll-btn {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-cream-300);
+    color: var(--color-coffee-700);
+    background-color: #fff;
+    transition: all 0.3s ease;
+  }
+  .hscroll-btn:hover { border-color: var(--color-caramel-400); color: var(--color-caramel-700); }
+</style>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuCard from '../components/MenuCard.astro';
+import Icon from '../components/Icon.astro';
+import { menu, dietMeta, signatureItems } from '../data/menu';
+
+const dietLegend = Object.values(dietMeta);
+---
+
+<BaseLayout
+  title="Menü"
+  description="Maison Kahve & Pastane menüsü — kahveler, tatlılar, butik pastalar ve hafta sonu brunch. Vejetaryen, vegan ve glutensiz seçeneklerle."
+>
+  <PageHero
+    crumb="Menü"
+    eyebrow="Menümüz"
+    title="Her dama bir <span class='text-caramel-300'>davet</span>"
+    text="Tek menşeli kahvelerden günlük taze pastalara — alerjen ve diyet bilgileriyle birlikte tüm lezzetlerimiz."
+    image="/menu/cheesecake.svg"
+  />
+
+  <!-- Günün önerisi -->
+  <section class="bg-cream-50 py-20">
+    <div class="container-x">
+      <div class="flex items-center gap-3 reveal">
+        <Icon name="sparkle" class="h-6 w-6 text-caramel-500" />
+        <h2 class="font-display text-3xl font-medium text-coffee-900">Günün Önerileri</h2>
+      </div>
+      <p class="reveal mt-3 max-w-xl text-coffee-600">
+        Şefimizin bugün özellikle tavsiye ettiği lezzetler — taptaze ve sınırlı sayıda.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {signatureItems.map((item) => <MenuCard item={item} category={item.category} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Diyet/alerjen açıklaması -->
+  <section class="border-y border-cream-200 bg-cream-100">
+    <div class="container-x flex flex-wrap items-center gap-x-8 gap-y-3 py-6 text-sm text-coffee-600">
+      <span class="font-medium text-coffee-900">İşaretler:</span>
+      {
+        dietLegend.map((d) => (
+          <span class="flex items-center gap-2">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-sage-400/12 text-sage-600">
+              <Icon name={d.icon} class="h-4 w-4" />
+            </span>
+            {d.label}
+          </span>
+        ))
+      }
+      <span class="flex items-center gap-2 text-coffee-400">
+        <Icon name="sparkle" class="h-4 w-4 text-caramel-500" /> Günün önerisi
+      </span>
+      <span class="text-coffee-400">· “İçerir” satırı başlıca alerjenleri belirtir.</span>
+    </div>
+  </section>
+
+  <!-- Tam menü (kategori sekmeli) -->
+  <section class="bg-cream-50 py-20">
+    <div class="container-x" data-menu-tabs>
+      <div
+        class="reveal sticky top-20 z-20 -mx-2 flex gap-2 overflow-x-auto rounded-full border border-cream-200 bg-cream-50/90 p-2 backdrop-blur-md sm:mx-0 sm:justify-center"
+        role="tablist"
+        aria-label="Menü kategorileri"
+      >
+        {
+          menu.map((c, i) => (
+            <button
+              type="button"
+              data-tab={c.key}
+              class:list={['menu-tab', i === 0 && 'is-active']}
+              role="tab"
+            >
+              <Icon name={c.icon} class="h-4 w-4" />
+              {c.title}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        menu.map((c, i) => (
+          <div id={c.key} data-panel={c.key} hidden={i !== 0} class="mt-12 scroll-mt-32">
+            <div class="reveal flex items-center gap-4">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-coffee-800 text-caramel-300">
+                <Icon name={c.icon} class="h-6 w-6" />
+              </span>
+              <div>
+                <h2 class="font-display text-3xl font-medium text-coffee-900">{c.title}</h2>
+                <p class="text-sm text-coffee-500">{c.tagline}</p>
+              </div>
+            </div>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {c.items.map((item) => (
+                <MenuCard item={item} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="surface-coffee py-20">
+    <div class="container-x flex flex-col items-center gap-6 text-center">
+      <h2 class="reveal font-display text-3xl font-medium text-cream-50 sm:text-4xl">
+        Masanızı şimdiden ayırtın
+      </h2>
+      <p class="reveal max-w-lg text-cream-200/80">
+        Hafta sonu brunch ve akşam saatleri hızla dolar. Rezervasyon yaparak yerinizi garantileyin.
+      </p>
+      <a href="/etkinlikler#rezervasyon" class="btn btn-caramel reveal">
+        Rezervasyon Yap <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .menu-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border-radius: 999px;
+    background-color: transparent;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-coffee-600);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .menu-tab:hover { color: var(--color-coffee-900); }
+  .menu-tab.is-active {
+    background-color: var(--color-coffee-800);
+    color: var(--color-cream-50);
+  }
+</style>

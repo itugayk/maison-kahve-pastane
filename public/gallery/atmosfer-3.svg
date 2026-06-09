@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+  
+  <defs>
+    <linearGradient id="bg-g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2819"/>
+      <stop offset="1" stop-color="#2a1c12"/>
+    </linearGradient>
+    <radialGradient id="glow-g3" cx="0.5" cy="0.42" r="0.65">
+      <stop offset="0" stop-color="#efd28a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#efd28a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg-g3)"/>
+  <rect width="100%" height="100%" fill="url(#glow-g3)"/>
+  
+  <rect x="72" y="240" width="1056" height="400" rx="14" fill="#faf6f0" opacity="0.12"/>
+  <rect x="72" y="240" width="1056" height="400" rx="14" fill="none" stroke="#e6bb55" stroke-width="2" opacity="0.4"/>
+  <line x1="72" y1="440.00000000000006" x2="1128" y2="440.00000000000006" stroke="#e6bb55" stroke-width="2" opacity="0.3"/>
+  
+    <g transform="translate(192 368)">
+      <path d="M0 -40 L46 18 L-46 18 Z" fill="#4a2c1a"/>
+      <path d="M-40 6 L40 6 L34 18 L-34 18 Z" fill="#f3ece2"/>
+    </g>
+    <g transform="translate(408.00000000000006 368)">
+      <path d="M0 -40 L46 18 L-46 18 Z" fill="#d4a017"/>
+      <path d="M-40 6 L40 6 L34 18 L-34 18 Z" fill="#f3ece2"/>
+    </g>
+    <g transform="translate(624 368)">
+      <path d="M0 -40 L46 18 L-46 18 Z" fill="#b03a5b"/>
+      <path d="M-40 6 L40 6 L34 18 L-34 18 Z" fill="#f3ece2"/>
+    </g>
+    <g transform="translate(840 368)">
+      <path d="M0 -40 L46 18 L-46 18 Z" fill="#c8843e"/>
+      <path d="M-40 6 L40 6 L34 18 L-34 18 Z" fill="#f3ece2"/>
+    </g>
+  <circle cx="240" cy="544" r="22" fill="#efd28a"/><circle cx="480" cy="544" r="22" fill="#efd28a"/><circle cx="720" cy="544" r="22" fill="#efd28a"/><circle cx="936" cy="544" r="22" fill="#efd28a"/>
+</svg>

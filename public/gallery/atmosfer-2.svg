@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  
+  <defs>
+    <linearGradient id="bg-g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2819"/>
+      <stop offset="1" stop-color="#2a1c12"/>
+    </linearGradient>
+    <radialGradient id="glow-g2" cx="0.5" cy="0.42" r="0.65">
+      <stop offset="0" stop-color="#efd28a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#efd28a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg-g2)"/>
+  <rect width="100%" height="100%" fill="url(#glow-g2)"/>
+  
+  <rect x="0" y="560" width="800" height="240" fill="#4d3522"/>
+  <rect x="0" y="544" width="800" height="14" fill="#d4a017" opacity="0.5"/>
+  <!-- pencereler -->
+  
+    <rect x="64" y="128" width="112.00000000000001" height="320" rx="8" fill="#efd28a" opacity="0.18"/>
+    <rect x="64" y="128" width="112.00000000000001" height="320" rx="8" fill="none" stroke="#e6bb55" stroke-width="2" opacity="0.3"/>
+    <rect x="256" y="128" width="112.00000000000001" height="320" rx="8" fill="#efd28a" opacity="0.18"/>
+    <rect x="256" y="128" width="112.00000000000001" height="320" rx="8" fill="none" stroke="#e6bb55" stroke-width="2" opacity="0.3"/>
+    <rect x="448.00000000000006" y="128" width="112.00000000000001" height="320" rx="8" fill="#efd28a" opacity="0.18"/>
+    <rect x="448.00000000000006" y="128" width="112.00000000000001" height="320" rx="8" fill="none" stroke="#e6bb55" stroke-width="2" opacity="0.3"/>
+    <rect x="640" y="128" width="112.00000000000001" height="320" rx="8" fill="#efd28a" opacity="0.18"/>
+    <rect x="640" y="128" width="112.00000000000001" height="320" rx="8" fill="none" stroke="#e6bb55" stroke-width="2" opacity="0.3"/>
+  <!-- sarkıt lambalar -->
+  
+    <line x1="160" y1="0" x2="160" y2="176" stroke="#6f4e37" stroke-width="3"/>
+    <path d="M134 176 h52 l-12 28 h-28 Z" fill="#d4a017"/>
+    <circle cx="160" cy="216" r="22" fill="#efd28a" opacity="0.5"/>
+    <line x1="400" y1="0" x2="400" y2="176" stroke="#6f4e37" stroke-width="3"/>
+    <path d="M374 176 h52 l-12 28 h-28 Z" fill="#d4a017"/>
+    <circle cx="400" cy="216" r="22" fill="#efd28a" opacity="0.5"/>
+    <line x1="640" y1="0" x2="640" y2="176" stroke="#6f4e37" stroke-width="3"/>
+    <path d="M614 176 h52 l-12 28 h-28 Z" fill="#d4a017"/>
+    <circle cx="640" cy="216" r="22" fill="#efd28a" opacity="0.5"/>
+  <!-- tezgah & fincanlar -->
+  <rect x="240" y="480" width="320" height="96" rx="10" fill="#6f4e37"/>
+  <g fill="#f3ece2">
+    <circle cx="320" cy="480" r="14"/>
+    <circle cx="400" cy="480" r="14"/>
+    <circle cx="480" cy="480" r="14"/>
+  </g>
+</svg>

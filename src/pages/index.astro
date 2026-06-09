@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import MenuCard from '../components/MenuCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { menu, featuredItems } from '../data/menu';
+import { testimonials } from '../data/testimonials';
+import { gallery } from '../data/gallery';
+
+const stats = [
+  { value: 12, suffix: '', label: 'Yıllık deneyim' },
+  { value: 3, suffix: '.', label: 'Nesil kahve ustalığı' },
+  { value: 40, suffix: '+', label: 'Menüde ürün' },
+  { value: 4.9, suffix: '', decimals: 1, label: 'Misafir puanı' },
+];
+---
+
+<BaseLayout>
+  <!-- ░░░ HERO ░░░ -->
+  <section class="relative isolate flex min-h-screen items-center overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <img src="/img/hero.svg" alt="" class="h-full w-full object-cover" />
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(110deg, rgba(42,28,18,0.92) 0%, rgba(42,28,18,0.72) 45%, rgba(42,28,18,0.45) 100%);"
+      >
+      </div>
+    </div>
+
+    <div class="container-x py-32">
+      <div class="max-w-2xl">
+        <p class="eyebrow is-light" data-hero>Kadıköy · Moda</p>
+        <h1
+          class="mt-6 font-display text-5xl font-medium leading-[1.02] text-cream-50 sm:text-6xl lg:text-7xl"
+          data-hero
+        >
+          Üçüncü nesil kahve,<br />
+          <span class="text-caramel-300">ev yapımı</span> pastalar
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-cream-200/85" data-hero>
+          {site.description}
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4" data-hero>
+          <a href="/menu" class="btn btn-caramel">
+            Menüyü Gör <Icon name="arrow" class="h-4 w-4" />
+          </a>
+          <a href="/etkinlikler#rezervasyon" class="btn btn-ghost-light">
+            Rezervasyon Yap
+          </a>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-cream-200/80" data-hero>
+          <span class="flex items-center gap-2"><Icon name="clock" class="h-4 w-4 text-caramel-300" /> {site.hours}</span>
+          <span class="flex items-center gap-2"><Icon name="wifi" class="h-4 w-4 text-caramel-300" /> Ücretsiz Wi-Fi</span>
+          <span class="flex items-center gap-2"><Icon name="leaf" class="h-4 w-4 text-caramel-300" /> Vegan seçenekler</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-cream-200/60" aria-hidden="true">
+      <Icon name="chevron-down" class="h-6 w-6 animate-bounce" />
+    </div>
+  </section>
+
+  <!-- ░░░ İSTATİSTİK ŞERİDİ ░░░ -->
+  <section class="border-b border-cream-200 bg-cream-50">
+    <div class="container-x grid grid-cols-2 gap-8 py-12 lg:grid-cols-4" data-reveal-group>
+      {
+        stats.map((s) => (
+          <div data-reveal-item class="text-center">
+            <p class="font-display text-4xl font-medium text-coffee-900 sm:text-5xl">
+              <span data-counter={s.value} data-suffix={s.suffix} data-decimals={s.decimals ?? 0}>0</span>
+            </p>
+            <p class="mt-2 text-xs uppercase tracking-wider text-coffee-500">{s.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ░░░ MENÜ VİTRİNİ (kategori sekmeli) ░░░ -->
+  <section id="menu-vitrin" class="bg-cream-100 py-24 paper-grain">
+    <div class="container-x">
+      <div class="flex flex-col items-end justify-between gap-6 sm:flex-row">
+        <SectionHeading
+          eyebrow="Menü Vitrini"
+          title="Tezgâhtan <span class='text-caramel-500'>seçmeler</span>"
+          text="Tek menşeli kahvelerden Bask usulü cheesecake’e — en çok sevilenlerden bir tadımlık."
+        />
+        <a href="/menu" class="btn btn-outline reveal shrink-0">
+          Tüm Menü <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <!-- Kategori sekmeleri + paneller -->
+      <div class="mt-12" data-menu-tabs>
+        <div class="reveal flex flex-wrap gap-2" role="tablist" aria-label="Menü kategorileri">
+          {
+            menu.map((c, i) => (
+              <button
+                type="button"
+                data-tab={c.key}
+                class:list={['menu-tab', i === 0 && 'is-active']}
+                role="tab"
+              >
+                <Icon name={c.icon} class="h-4 w-4" />
+                {c.title}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          menu.map((c, i) => (
+            <div data-panel={c.key} hidden={i !== 0} class="mt-10">
+              <p class="mb-6 max-w-xl text-sm text-coffee-500">{c.tagline}</p>
+              <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {c.items.slice(0, 3).map((item) => (
+                  <MenuCard item={item} />
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ ÖNE ÇIKAN — yatay kaydırmalı şerit ░░░ -->
+  <section class="bg-cream-50 py-24">
+    <div class="container-x">
+      <div class="flex items-end justify-between gap-6">
+        <SectionHeading
+          eyebrow="Favoriler"
+          title="Misafirlerin <span class='text-caramel-500'>gözdeleri</span>"
+        />
+        <div class="hidden gap-2 sm:flex">
+          <button data-hscroll-btn="prev" class="hscroll-btn" aria-label="Geri">
+            <Icon name="chevron-left" class="h-5 w-5" />
+          </button>
+          <button data-hscroll-btn="next" class="hscroll-btn" aria-label="İleri">
+            <Icon name="chevron-right" class="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      data-hscroll
+      class="hscroll mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-4 md:px-10"
+    >
+      {
+        featuredItems.map((item) => (
+          <div class="w-[300px] shrink-0 snap-start sm:w-[340px]">
+            <MenuCard item={item} category={item.category} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ░░░ MARKA HİKAYESİ (split + parallax) ░░░ -->
+  <section class="relative overflow-hidden bg-cream-100 py-24">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="relative">
+        <div class="img-reveal overflow-hidden rounded-3xl shadow-card">
+          <img src="/img/story-1.svg" alt="Maison espresso barı" class="aspect-[4/5] w-full" />
+        </div>
+        <div
+          class="absolute -bottom-8 -right-4 hidden w-56 rounded-2xl border border-cream-200 bg-white p-6 shadow-card sm:block"
+          data-parallax="30"
+        >
+          <p class="font-display text-4xl font-medium text-caramel-500">2012</p>
+          <p class="mt-1 text-sm text-coffee-600">İlk fincanı demlediğimiz yıl</p>
+        </div>
+      </div>
+
+      <div>
+        <SectionHeading
+          eyebrow="Hikâyemiz"
+          title="Bir mahalle köşesinde<br />başlayan <span class='text-caramel-500'>tutku</span>"
+          text="Maison, üçüncü nesil bir kahve ailesinin Moda’daki küçük dükkânında doğdu. Tek menşeli çekirdekleri özenle kavuruyor, pastalarımızı her sabah el yapımı hazırlıyoruz."
+        />
+        <ul class="mt-8 space-y-5">
+          {
+            [
+              { icon: 'coffee', t: 'Taze kavrulmuş çekirdek', d: 'Haftalık partiler hâlinde, küçük üretim kavurma.' },
+              { icon: 'cake', t: 'Her gün taze fırın', d: 'Pastalar ve hamur işleri günlük, yerinde hazırlanır.' },
+              { icon: 'heart', t: 'Samimi misafirperverlik', d: 'Adınızı bilen baristalar, ev gibi bir köşe.' },
+            ].map((f) => (
+              <li class="reveal flex gap-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-caramel-50 text-caramel-600">
+                  <Icon name={f.icon} class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="font-display text-lg font-medium text-coffee-900">{f.t}</p>
+                  <p class="text-sm text-coffee-600">{f.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/hakkimizda" class="btn btn-coffee mt-9">
+          Hikâyemizi Okuyun <Icon name="arrow" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ ATMOSFER GALERİSİ ░░░ -->
+  <section class="surface-coffee py-24">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Atmosfer"
+        title="Ahşap, ışık ve <span class='text-caramel-300'>kahve kokusu</span>"
+        align="center"
+        light
+      />
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-3 px-3 md:grid-cols-4 md:px-6" data-reveal-group>
+      {
+        gallery.slice(0, 4).map((shot, i) => (
+          <a
+            href="/galeri"
+            data-reveal-item
+            class:list={[
+              'group relative overflow-hidden rounded-2xl',
+              i === 0 ? 'col-span-2 aspect-[16/10]' : 'aspect-square',
+            ]}
+          >
+            <img
+              src={shot.src}
+              alt={shot.caption}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-coffee-950/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+            <span class="absolute bottom-4 left-4 text-sm font-medium text-cream-50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              {shot.caption}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="container-x mt-10 text-center">
+      <a href="/galeri" class="btn btn-ghost-light">
+        Tüm Galeri <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+
+  <!-- ░░░ MÜŞTERİ SEVGİSİ ░░░ -->
+  <section class="bg-cream-50 py-24">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Misafir Sevgisi"
+        title="Sizden gelenler"
+        align="center"
+      />
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {testimonials.map((t) => <TestimonialCard item={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ KONUM + SAATLER ░░░ -->
+  <section class="bg-cream-100 py-24 paper-grain">
+    <div class="container-x grid items-stretch gap-10 lg:grid-cols-2">
+      <div class="reveal">
+        <p class="eyebrow">Bizi Ziyaret Edin</p>
+        <h2 class="mt-5 font-display text-4xl font-medium text-coffee-900 sm:text-5xl">
+          Moda’nın kalbinde<br />sizi bekliyoruz
+        </h2>
+        <ul class="mt-8 space-y-5 text-coffee-700">
+          <li class="flex items-start gap-4">
+            <Icon name="pin" class="mt-1 h-5 w-5 shrink-0 text-caramel-500" />
+            <span>{site.address}</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <Icon name="clock" class="mt-1 h-5 w-5 shrink-0 text-caramel-500" />
+            <div class="space-y-1">
+              {site.hoursDetail.map((h) => (
+                <p><span class="font-medium text-coffee-900">{h.day}:</span> {h.time}</p>
+              ))}
+            </div>
+          </li>
+          <li class="flex items-center gap-4">
+            <Icon name="phone" class="h-5 w-5 shrink-0 text-caramel-500" />
+            <a href={`tel:${site.phoneHref}`} class="link-caramel">{site.phone}</a>
+          </li>
+        </ul>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href="/etkinlikler#rezervasyon" class="btn btn-caramel">Rezervasyon Yap</a>
+          <a href="/iletisim" class="btn btn-outline">İletişim</a>
+        </div>
+      </div>
+
+      <div class="img-reveal overflow-hidden rounded-3xl shadow-card min-h-[340px]">
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${site.mapsQuery}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative block h-full"
+        >
+          <img src="/img/interior.svg" alt="Maison iç mekânı" class="h-full w-full" />
+          <span class="absolute inset-0 grid place-items-center">
+            <span class="flex items-center gap-2 rounded-full bg-cream-50/95 px-5 py-3 text-sm font-medium text-coffee-900 shadow-card transition-transform duration-300 group-hover:scale-105">
+              <Icon name="pin" class="h-4 w-4 text-caramel-500" /> Haritada Aç
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <InstagramFeed />
+</BaseLayout>
+
+<style>
+  .menu-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-cream-300);
+    background-color: #fff;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-coffee-600);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .menu-tab:hover { border-color: var(--color-caramel-300); color: var(--color-coffee-900); }
+  .menu-tab.is-active {
+    background-color: var(--color-coffee-800);
+    border-color: var(--color-coffee-800);
+    color: var(--color-cream-50);
+  }
+
+  .hscroll {
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll.is-grabbing { cursor: grabbing; }
+
+  .hscroll-btn {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-cream-300);
+    color: var(--color-coffee-700);
+    background-color: #fff;
+    transition: all 0.3s ease;
+  }
+  .hscroll-btn:hover {
+    border-color: var(--color-caramel-400);
+    color: var(--color-caramel-700);
+  }
+</style>

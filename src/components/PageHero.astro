@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  image?: string;
+  crumb?: string;
+}
+const {
+  eyebrow,
+  title,
+  text,
+  image = '/img/hero.svg',
+  crumb,
+} = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden surface-coffee">
+  <div class="absolute inset-0 -z-10">
+    <img src={image} alt="" class="h-full w-full object-cover opacity-35" data-parallax="40" />
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(180deg, rgba(42,28,18,0.85) 0%, rgba(42,28,18,0.7) 60%, rgba(42,28,18,0.92) 100%);"
+    >
+    </div>
+  </div>
+
+  <div class="container-x pb-20 pt-40 sm:pt-44">
+    {
+      crumb && (
+        <nav class="mb-6 flex items-center gap-2 text-xs uppercase tracking-wider text-cream-200/60" data-hero>
+          <a href="/" class="hover:text-caramel-300">Ana Sayfa</a>
+          <Icon name="chevron-right" class="h-3 w-3" />
+          <span class="text-caramel-300">{crumb}</span>
+        </nav>
+      )
+    }
+    {eyebrow && <p class="eyebrow is-light" data-hero>{eyebrow}</p>}
+    <h1
+      class="mt-5 max-w-3xl font-display text-5xl font-medium leading-[1.04] text-cream-50 sm:text-6xl"
+      data-hero
+      set:html={title}
+    />
+    {
+      text && (
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-cream-200/80" data-hero>
+          {text}
+        </p>
+      )
+    }
+  </div>
+</section>

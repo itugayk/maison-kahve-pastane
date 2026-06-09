@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Sayfa Bulunamadı">
+  <section class="relative isolate flex min-h-screen items-center overflow-hidden surface-coffee">
+    <div class="absolute inset-0 -z-10">
+      <img src="/img/hero.svg" alt="" class="h-full w-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-coffee-950/80"></div>
+    </div>
+    <div class="container-x py-32 text-center">
+      <p class="eyebrow is-light is-centered mx-auto justify-center">404</p>
+      <h1 class="mt-6 font-display text-6xl font-medium text-cream-50 sm:text-7xl">
+        Bu fincan boş kalmış
+      </h1>
+      <p class="mx-auto mt-5 max-w-md text-lg text-cream-200/80">
+        Aradığınız sayfa bulunamadı. Gelin, menümüze göz atalım ya da ana sayfaya dönelim.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn btn-caramel">Ana Sayfa <Icon name="arrow" class="h-4 w-4" /></a>
+        <a href="/menu" class="btn btn-ghost-light">Menüyü Gör</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
